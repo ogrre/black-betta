@@ -6,7 +6,7 @@ import CookieConsent from './components/CookieConsent.vue'
 </script>
 
 <template>
-  <div class="flex flex-col min-h-screen font-display bg-background-light dark:bg-background-dark text-white">
+  <div class="flex flex-col min-h-screen font-display bg-background-light dark:bg-background-dark text-zinc-200">
     <AppHeader />
     <div class="flex-grow">
       <router-view />
