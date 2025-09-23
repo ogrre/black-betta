@@ -117,8 +117,8 @@
             ></textarea>
           </div>
 
-          <!-- Captcha -->
-          <div class="mb-6 flex justify-center">
+          <!-- Captcha (Production/Preview only) -->
+          <div v-if="!isDevelopment" class="mb-6 flex justify-center">
             <TurnstileWidget
               ref="turnstileRef"
               :sitekey="turnstileSiteKey"
@@ -165,6 +165,7 @@ const form = reactive({
 const isLoading = ref(false)
 const successMessage = ref('')
 const errorMessage = ref('')
+const isDevelopment = import.meta.env.DEV
 const turnstileToken = ref('')
 const turnstileRef = ref(null)
 const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY
@@ -179,7 +180,7 @@ const resetForm = () => {
   form.email = ''
   form.message = ''
   turnstileToken.value = ''
-  if (turnstileRef.value) {
+  if (!isDevelopment && turnstileRef.value) {
     turnstileRef.value.reset()
   }
 }
@@ -200,7 +201,8 @@ const submitForm = async () => {
     return
   }
 
-  if (!turnstileToken.value) {
+  // Vérification Turnstile uniquement en production/preview
+  if (!isDevelopment && !turnstileToken.value) {
     errorMessage.value = t('contact.form.captchaRequired')
     return
   }
