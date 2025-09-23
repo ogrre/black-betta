@@ -7,39 +7,59 @@
       <span class="text-xs font-bold uppercase tracking-widest">Black Betta</span>
     </router-link>
     <nav class="flex items-center gap-6">
-      <router-link
-        class="text-xs font-normal text-white/50 hover:text-white transition-colors"
-        :class="{ 'text-white': $route.name === 'about' }"
-        to="/about"
+      <a
+        class="text-xs font-normal text-white/50 hover:text-white transition-colors cursor-pointer"
+        @click="scrollToSection('about')"
       >
         {{ $t('navigation.about') }}
-      </router-link>
-      <router-link
-        class="text-xs font-normal text-white/50 hover:text-white transition-colors"
-        :class="{ 'text-white': $route.name === 'services' }"
-        to="/services"
+      </a>
+      <a
+        class="text-xs font-normal text-white/50 hover:text-white transition-colors cursor-pointer"
+        @click="scrollToSection('services')"
       >
         {{ $t('navigation.services') }}
-      </router-link>
-      <router-link
-        class="text-xs font-normal text-white/50 hover:text-white transition-colors"
-        :class="{ 'text-white': $route.name === 'portfolio' }"
-        to="/portfolio"
+      </a>
+      <a
+        class="text-xs font-normal text-white/50 hover:text-white transition-colors cursor-pointer"
+        @click="scrollToSection('portfolio')"
       >
         {{ $t('navigation.portfolio') }}
-      </router-link>
-      <router-link
-        class="text-xs font-normal text-white/50 hover:text-white transition-colors"
-        :class="{ 'text-white': $route.name === 'contact' }"
-        to="/contact"
+      </a>
+      <a
+        class="text-xs font-normal text-white/50 hover:text-white transition-colors cursor-pointer"
+        @click="scrollToSection('contact')"
       >
         {{ $t('navigation.contact') }}
-      </router-link>
+      </a>
       <LanguageSwitcher />
     </nav>
   </header>
 </template>
 
 <script setup>
+import { useRouter } from 'vue-router'
 import LanguageSwitcher from './LanguageSwitcher.vue'
+
+const router = useRouter()
+
+const scrollToSection = (sectionId) => {
+  // Si on n'est pas sur la page d'accueil, navigue vers la home d'abord
+  if (router.currentRoute.value.name !== 'home') {
+    router.push('/').then(() => {
+      // Attendre que la navigation soit terminée avant de scroller
+      setTimeout(() => {
+        const element = document.getElementById(sectionId)
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' })
+        }
+      }, 100)
+    })
+  } else {
+    // Si on est déjà sur la home, scroll directement
+    const element = document.getElementById(sectionId)
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
+}
 </script>
