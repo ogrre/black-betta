@@ -2,12 +2,7 @@
   <div>
     <div
       ref="turnstileContainer"
-      class="cf-turnstile"
-      :data-sitekey="sitekey"
-      :data-callback="onSuccess"
-      :data-error-callback="onError"
-      :data-theme="theme"
-      :data-size="size"
+      class="turnstile-container"
     ></div>
     <div v-if="errorMessage" class="text-red-400 text-xs mt-2">
       {{ errorMessage }}
