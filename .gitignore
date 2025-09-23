@@ -14,8 +14,17 @@ dist-ssr
 coverage
 *.local
 
+# Environment variables
+.env
+.env.local
+.env.production
+.env.development
+
 /cypress/videos/
 /cypress/screenshots/
+
+# Vercel
+.vercel
 
 # Editor directories and files
 .vscode/*

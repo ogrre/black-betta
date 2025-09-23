@@ -69,7 +69,7 @@
 
 <script setup>
 import { reactive, ref } from 'vue'
-import emailService from '../services/emailService.js'
+import emailjsService from '../services/emailjsService.js'
 
 const form = reactive({
   name: '',
@@ -103,7 +103,7 @@ const submitForm = async () => {
   isLoading.value = true
 
   try {
-    const response = await emailService.sendContactMessage({
+    const response = await emailjsService.sendContactMessage({
       name: form.name,
       email: form.email,
       message: form.message

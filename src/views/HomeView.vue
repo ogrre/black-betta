@@ -121,7 +121,7 @@
           <div class="mb-6 flex justify-center">
             <TurnstileWidget
               ref="turnstileRef"
-              :sitekey="import.meta.env.VITE_TURNSTILE_SITE_KEY"
+              :sitekey="turnstileSiteKey"
               theme="dark"
               @success="onTurnstileSuccess"
               @error="onTurnstileError"
@@ -167,6 +167,7 @@ const successMessage = ref('')
 const errorMessage = ref('')
 const turnstileToken = ref('')
 const turnstileRef = ref(null)
+const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY
 
 const clearMessages = () => {
   successMessage.value = ''

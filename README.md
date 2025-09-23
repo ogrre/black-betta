@@ -1,30 +1,86 @@
-# black-betta
+# Black Betta
 
-This template should help get you started developing with Vue 3 in Vite.
+Site web de développement web industriel et brut. Architecture moderne avec Vue.js et design brutaliste.
 
-## Recommended IDE Setup
+## 🚀 Fonctionnalités
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- **Design brutaliste** avec theme Black Betta
+- **Architecture serverless** (100% frontend)
+- **Système multilingue** (FR/EN) avec détection automatique
+- **Formulaire de contact** avec EmailJS
+- **Protection anti-spam** avec Cloudflare Turnstile
+- **Analytics** Cloudflare intégrées
+- **Cookie consent** RGPD compliant
 
-## Customize configuration
+## 🛠 Technologies
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+- **Frontend**: Vue 3 + Vite + Vue Router + Vue I18n
+- **Styling**: Tailwind CSS (CDN)
+- **Emails**: EmailJS (serverless)
+- **Anti-spam**: Cloudflare Turnstile
+- **Analytics**: Cloudflare Analytics
+- **Déploiement**: Vercel
 
-## Project Setup
+## 📦 Installation
 
-```sh
-bun install
+```bash
+npm install
+npm run dev
 ```
 
-### Compile and Hot-Reload for Development
+## 🔧 Configuration
 
-```sh
-bun dev
+### EmailJS
+1. Créez un compte sur [EmailJS.com](https://emailjs.com)
+2. Configurez un service email
+3. Créez un template
+4. Ajoutez vos clés dans `.env`:
+
+```env
+VITE_EMAILJS_PUBLIC_KEY=your_public_key
+VITE_EMAILJS_SERVICE_ID=your_service_id
+VITE_EMAILJS_TEMPLATE_ID=your_template_id
 ```
 
-### Compile and Minify for Production
+### Cloudflare Turnstile
+1. Allez sur [Cloudflare Dashboard](https://dash.cloudflare.com)
+2. Créez un site Turnstile
+3. Ajoutez votre clé dans `.env`:
 
-```sh
-bun run build
+```env
+VITE_TURNSTILE_SITE_KEY=your_turnstile_site_key
 ```
-# black-betta
+
+## 🚀 Déploiement
+
+Le projet est optimisé pour Vercel avec `vercel.json` inclus.
+
+1. Push sur GitHub/GitLab
+2. Connectez à Vercel
+3. Configurez les variables d'environnement
+4. Déployez !
+
+## 📁 Structure
+
+```
+src/
+├── components/          # Composants Vue
+├── views/              # Pages
+├── router/             # Vue Router
+├── services/           # Services (EmailJS)
+├── locales/            # Traductions i18n
+├── data/               # Données JSON
+└── assets/             # Ressources
+```
+
+## 🎯 Performance
+
+- ✅ Architecture serverless
+- ✅ Assets optimisés
+- ✅ Cache Vercel configuré
+- ✅ Chunking automatique
+- ✅ Lazy loading
+
+---
+
+**Développé avec** ❤️ **par Black Betta**
