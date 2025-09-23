@@ -1,0 +1,81 @@
+{
+  "navigation": {
+    "home": "Accueil",
+    "about": "À propos",
+    "services": "Services",
+    "portfolio": "Portfolio",
+    "contact": "Contact"
+  },
+  "hero": {
+    "title": "Black Betta",
+    "subtitle": "Développement web brut pour une clientèle exigeante. Nous créons des sites web rapides, épurés et maintenables."
+  },
+  "about": {
+    "title": "À propos de nous",
+    "description": "Black Betta est une micro-entreprise spécialisée dans le développement web industriel et brut. Nous croyons au pouvoir de la simplicité radicale, créant des sites web brutalistes et efficaces qui se chargent instantanément et marquent les esprits. Notre focus est sur le code propre, le design tranchant et une expérience utilisateur directe. Nous sommes passionnés par l'aide à nos clients pour établir une présence en ligne forte avec un site web à la fois audacieux et fonctionnel."
+  },
+  "services": {
+    "title": "Nos Services",
+    "development": {
+      "title": "Développement",
+      "description": "Nous construisons des sites web sur mesure de zéro, nous assurant qu'ils sont parfaitement adaptés à vos besoins. Nous utilisons des technologies modernes pour créer des sites web rapides, responsifs et sécurisés."
+    },
+    "design": {
+      "title": "UI/UX Design",
+      "description": "Notre philosophie de design est centrée sur une esthétique industrielle et brute. Nous créons des interfaces tranchantes et intuitives qui sont directes sans compromis, améliorant l'expérience utilisateur centrale."
+    },
+    "maintenance": {
+      "title": "Maintenance",
+      "description": "Nous offrons une maintenance continue et un support pour nous assurer que votre site web reste à jour, sécurisé et fonctionne parfaitement, afin que vous puissiez vous concentrer sur votre business."
+    }
+  },
+  "portfolio": {
+    "title": "Portfolio",
+    "project1": "Projet 1",
+    "project2": "Projet 2",
+    "project3": "Projet 3"
+  },
+  "contact": {
+    "title": "Contactez-nous",
+    "form": {
+      "name": "Nom",
+      "email": "Email",
+      "message": "Message",
+      "send": "Envoyer le message",
+      "sending": "Envoi en cours...",
+      "success": "Message envoyé avec succès !",
+      "error": "Tous les champs sont requis",
+      "serverError": "Erreur lors de l'envoi du message. Veuillez réessayer."
+    }
+  },
+  "footer": {
+    "copyright": "© 2023 Black Betta. Tous droits réservés.",
+    "legal": "Mentions légales",
+    "terms": "Conditions générales",
+    "cookies": "Cookies"
+  },
+  "cookie": {
+    "title": "Avis de confidentialité",
+    "message": "Ce site ne collecte ni ne suit aucune donnée personnelle. Nous utilisons uniquement des cookies essentiels pour le fonctionnement",
+    "learnMore": "En savoir plus",
+    "accept": "OK"
+  },
+  "pages": {
+    "about": {
+      "title": "À propos de Black Betta",
+      "content": "Black Betta est une micro-entreprise spécialisée dans le développement web industriel et brut. Nous croyons au pouvoir de la simplicité radicale, créant des sites web brutalistes et efficaces qui se chargent instantanément et marquent les esprits.\n\nNotre focus est sur le code propre, le design tranchant et une expérience utilisateur directe. Nous sommes passionnés par l'aide à nos clients pour établir une présence en ligne forte avec un site web à la fois audacieux et fonctionnel."
+    },
+    "legal": {
+      "title": "Mentions légales",
+      "content": "Les informations légales et disclaimers seront affichés ici."
+    },
+    "terms": {
+      "title": "Conditions générales",
+      "content": "Le contenu des conditions générales sera affiché ici."
+    },
+    "cookiePolicy": {
+      "title": "Politique de cookies",
+      "content": "Ce site web utilise uniquement des cookies essentiels pour vous offrir la meilleure expérience possible.\n\n**Cookies essentiels**\nNous utilisons uniquement les cookies nécessaires au bon fonctionnement du site web. Ceux-ci incluent les cookies de session pour les formulaires et les préférences de langue. Aucun cookie de tracking ou d'analyse n'est stocké sur votre appareil.\n\n**Analyses**\nNous utilisons Cloudflare Analytics, qui collecte des statistiques d'utilisation anonymes sans utiliser de cookies ni stocker de données personnelles sur votre appareil. Il s'agit d'une solution d'analyse côté serveur qui respecte votre vie privée et est conforme au RGPD par défaut.\n\n**Services tiers**\nCe site web est hébergé sur Cloudflare, qui peut définir des cookies de sécurité essentiels pour protéger contre les attaques. Aucun cookie de marketing ou de tracking n'est utilisé.\n\n**Votre vie privée**\nNous nous engageons à protéger votre vie privée. Aucune donnée personnelle n'est collectée ou stockée via des cookies sur ce site web.\n\n**Contact**\nSi vous avez des questions sur notre politique de cookies, veuillez nous contacter."
+    }
+  }
+}

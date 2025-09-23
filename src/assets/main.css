@@ -1,0 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles pour Black Betta */
+html {
+  @apply dark;
+}
+
+body {
+  @apply font-display bg-background-light dark:bg-background-dark text-white;
+}
+
+.bg-betta-image {
+  background-image: url('https://images.unsplash.com/photo-1522383225653-ed11118ca596?q=80&w=3774&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+  filter: grayscale(100%);
+}

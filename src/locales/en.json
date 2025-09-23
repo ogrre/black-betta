@@ -1,0 +1,81 @@
+{
+  "navigation": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "portfolio": "Portfolio",
+    "contact": "Contact"
+  },
+  "hero": {
+    "title": "Black Betta",
+    "subtitle": "Raw web development for discerning clients. We build fast, stark, and maintainable websites."
+  },
+  "about": {
+    "title": "About Us",
+    "description": "Black Betta is a micro-enterprise specializing in raw, industrial web development. We believe in the power of stark simplicity, creating brutalist and efficient websites that load instantly and make a statement. Our focus is on clean code, sharp design, and a direct user experience. We are passionate about helping our clients establish a strong online presence with a website that is both bold and functional."
+  },
+  "services": {
+    "title": "Our Services",
+    "development": {
+      "title": "Development",
+      "description": "We build custom websites from scratch, ensuring they are perfectly tailored to your needs. We use modern technologies to create fast, responsive, and secure websites."
+    },
+    "design": {
+      "title": "UI/UX Design",
+      "description": "Our design philosophy is centered around a raw, industrial aesthetic. We create sharp, intuitive interfaces that are unapologetically direct, enhancing the core user experience."
+    },
+    "maintenance": {
+      "title": "Maintenance",
+      "description": "We offer ongoing maintenance and support to ensure your website remains up-to-date, secure, and running smoothly, so you can focus on your business."
+    }
+  },
+  "portfolio": {
+    "title": "Portfolio",
+    "project1": "Project 1",
+    "project2": "Project 2",
+    "project3": "Project 3"
+  },
+  "contact": {
+    "title": "Contact Us",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "message": "Message",
+      "send": "Send Message",
+      "sending": "Sending...",
+      "success": "Message sent successfully!",
+      "error": "All fields are required",
+      "serverError": "Error sending message. Please try again."
+    }
+  },
+  "footer": {
+    "copyright": "© 2023 Black Betta. All rights reserved.",
+    "legal": "Legal Mentions",
+    "terms": "Terms & Conditions",
+    "cookies": "Cookies"
+  },
+  "cookie": {
+    "title": "Privacy Notice",
+    "message": "This website does not collect or track any personal data. We only use essential cookies for functionality",
+    "learnMore": "Learn more",
+    "accept": "OK"
+  },
+  "pages": {
+    "about": {
+      "title": "About Black Betta",
+      "content": "Black Betta is a micro-enterprise specializing in raw, industrial web development. We believe in the power of stark simplicity, creating brutalist and efficient websites that load instantly and make a statement.\n\nOur focus is on clean code, sharp design, and a direct user experience. We are passionate about helping our clients establish a strong online presence with a website that is both bold and functional."
+    },
+    "legal": {
+      "title": "Legal Mentions",
+      "content": "Legal information and disclaimers will be displayed here."
+    },
+    "terms": {
+      "title": "Terms & Conditions",
+      "content": "Terms and conditions content will be displayed here."
+    },
+    "cookiePolicy": {
+      "title": "Cookie Policy",
+      "content": "This website uses only essential cookies to provide you with the best possible experience.\n\n**Essential Cookies**\nWe use only the minimum necessary cookies for the website to function properly. These include session cookies for forms and language preferences. No tracking or analytics cookies are stored on your device.\n\n**Analytics**\nWe use Cloudflare Analytics, which collects anonymous usage statistics without using cookies or storing personal data on your device. This is a server-side analytics solution that respects your privacy and is GDPR compliant by default.\n\n**Third-Party Services**\nThis website is hosted on Cloudflare, which may set essential security cookies to protect against attacks. No marketing or tracking cookies are used.\n\n**Your Privacy**\nWe are committed to protecting your privacy. No personal data is collected or stored through cookies on this website.\n\n**Contact**\nIf you have any questions about our cookie policy, please contact us."
+    }
+  }
+}
