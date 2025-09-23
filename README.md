@@ -66,7 +66,7 @@ TO_EMAIL=contact@betta.black
 3. Ajoutez vos clés dans `.env`:
 
 ```env
-VITE_TURNSTILE_SITE_KEY=your_turnstile_site_key
+TURNSTILE_SITE_KEY=your_turnstile_site_key
 TURNSTILE_SECRET_KEY=your_turnstile_secret_key
 ```
 
