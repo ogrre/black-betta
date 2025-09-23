@@ -4,8 +4,8 @@
     <div class="relative w-full h-screen bg-bottom bg-no-repeat bg-cover bg-betta-image">
       <div class="absolute inset-0 bg-primary/80"></div>
       <div class="relative flex flex-col items-center justify-center h-full text-center text-white p-4">
-        <h1 class="text-xl font-bold tracking-widest uppercase md:text-3xl">{{ $t('hero.title') }}</h1>
-        <p class="mt-4 text-xs font-light max-w-xs md:max-w-md text-white/70">
+        <h1 class="text-xl font-input-serif tracking-widest uppercase md:text-3xl text-zinc-200">{{ $t('hero.title') }}</h1>
+        <p class="mt-4 text-xs font-light max-w-xs md:max-w-md text-zinc-400">
           {{ $t('hero.subtitle') }}
         </p>
       </div>
@@ -14,8 +14,8 @@
     <!-- About Section -->
     <div class="py-16 md:py-24 border-b border-white/10" id="about">
       <div class="container mx-auto px-4">
-        <h2 class="text-2xl font-bold text-center mb-8 uppercase tracking-widest">{{ $t('about.title') }}</h2>
-        <p class="text-center max-w-2xl mx-auto text-white/60 text-xs leading-relaxed">
+        <h2 class="text-2xl font-input-serif text-center mb-8 uppercase tracking-widest text-zinc-200">{{ $t('about.title') }}</h2>
+        <p class="text-center max-w-2xl mx-auto text-zinc-400 text-xs leading-relaxed">
           {{ $t('about.description') }}
         </p>
       </div>
@@ -24,16 +24,16 @@
     <!-- Services Section -->
     <div class="py-16 md:py-24 bg-primary border-b border-white/10" id="services">
       <div class="container mx-auto px-4">
-        <h2 class="text-2xl font-bold text-center mb-12 uppercase tracking-widest">{{ $t('services.title') }}</h2>
+        <h2 class="text-2xl font-input-serif text-center mb-12 uppercase tracking-widest text-zinc-200">{{ $t('services.title') }}</h2>
         <div class="grid md:grid-cols-3 gap-8 text-center">
           <div
             v-for="service in services"
             :key="service.id"
-            class="border border-white/10 p-6"
+            class="border border-zinc-600/20 p-6"
           >
             <div class="text-2xl mb-4">{{ service.icon }}</div>
-            <h3 class="text-lg font-bold mb-2 uppercase tracking-wider">{{ $t(`services.${service.key}.title`) }}</h3>
-            <p class="text-white/60 text-xs leading-relaxed">
+            <h3 class="text-lg font-input-serif mb-2 uppercase tracking-wider text-zinc-200">{{ $t(`services.${service.key}.title`) }}</h3>
+            <p class="text-zinc-400 text-xs leading-relaxed">
               {{ $t(`services.${service.key}.description`) }}
             </p>
           </div>
@@ -44,8 +44,8 @@
     <!-- Portfolio Section -->
     <div class="py-16 md:py-24 border-b border-white/10" id="portfolio">
       <div class="container mx-auto px-4">
-        <h2 class="text-2xl font-bold text-center mb-12 uppercase tracking-widest">{{ $t('portfolio.title') }}</h2>
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/10">
+        <h2 class="text-2xl font-input-serif text-center mb-12 uppercase tracking-widest text-zinc-200">{{ $t('portfolio.title') }}</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-zinc-600/20">
           <div
             v-for="project in projects"
             :key="project.id"
@@ -64,7 +64,7 @@
     <!-- Contact Section -->
     <div class="py-16 md:py-24 bg-primary" id="contact">
       <div class="container mx-auto px-4">
-        <h2 class="text-2xl font-bold text-center mb-8 uppercase tracking-widest">{{ $t('contact.title') }}</h2>
+        <h2 class="text-2xl font-input-serif text-center mb-8 uppercase tracking-widest text-zinc-200">{{ $t('contact.title') }}</h2>
 
         <!-- Success Message -->
         <div
@@ -84,33 +84,33 @@
 
         <form class="max-w-xl mx-auto" @submit.prevent="submitForm">
           <div class="mb-4">
-            <label class="block text-xs font-medium text-white/60 mb-2 uppercase tracking-wider" for="home-name">{{ $t('contact.form.name') }}</label>
+            <label class="block text-xs font-medium text-zinc-400 mb-2 uppercase tracking-wider" for="home-name">{{ $t('contact.form.name') }}</label>
             <input
               v-model="form.name"
               :disabled="isLoading"
-              class="w-full bg-transparent border border-white/20 py-2 px-3 focus:outline-none focus:ring-1 focus:ring-white/50 disabled:opacity-50"
+              class="w-full bg-transparent border border-zinc-600/20 py-2 px-3 focus:outline-none focus:ring-1 focus:ring-zinc-600 disabled:opacity-50"
               id="home-name"
               type="text"
               required
             />
           </div>
           <div class="mb-4">
-            <label class="block text-xs font-medium text-white/60 mb-2 uppercase tracking-wider" for="home-email">{{ $t('contact.form.email') }}</label>
+            <label class="block text-xs font-medium text-zinc-400 mb-2 uppercase tracking-wider" for="home-email">{{ $t('contact.form.email') }}</label>
             <input
               v-model="form.email"
               :disabled="isLoading"
-              class="w-full bg-transparent border border-white/20 py-2 px-3 focus:outline-none focus:ring-1 focus:ring-white/50 disabled:opacity-50"
+              class="w-full bg-transparent border border-zinc-600/20 py-2 px-3 focus:outline-none focus:ring-1 focus:ring-zinc-600 disabled:opacity-50"
               id="home-email"
               type="email"
               required
             />
           </div>
           <div class="mb-4">
-            <label class="block text-xs font-medium text-white/60 mb-2 uppercase tracking-wider" for="home-message">{{ $t('contact.form.message') }}</label>
+            <label class="block text-xs font-medium text-zinc-400 mb-2 uppercase tracking-wider" for="home-message">{{ $t('contact.form.message') }}</label>
             <textarea
               v-model="form.message"
               :disabled="isLoading"
-              class="w-full bg-transparent border border-white/20 py-2 px-3 focus:outline-none focus:ring-1 focus:ring-white/50 disabled:opacity-50"
+              class="w-full bg-transparent border border-zinc-600/20 py-2 px-3 focus:outline-none focus:ring-1 focus:ring-zinc-600 disabled:opacity-50"
               id="home-message"
               rows="4"
               required
@@ -131,7 +131,7 @@
           <div class="text-center mt-6">
             <button
               :disabled="isLoading"
-              class="bg-transparent border border-white text-white font-bold py-2 px-8 hover:bg-white hover:text-primary transition-colors text-xs uppercase tracking-widest disabled:opacity-50 disabled:cursor-not-allowed"
+              class="bg-transparent border border-zinc-600 text-zinc-200 font-bold py-2 px-8 hover:bg-zinc-300 hover:text-zinc-950 transition-colors text-xs uppercase tracking-widest disabled:opacity-50 disabled:cursor-not-allowed"
               type="submit"
             >
               {{ isLoading ? $t('contact.form.sending') : $t('contact.form.send') }}

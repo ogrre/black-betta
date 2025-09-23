@@ -15,7 +15,9 @@ export default {
         'background-dark': '#0a0a0a',
       },
       fontFamily: {
-        display: ['Roboto Mono', 'monospace'],
+        'input-serif': ['input-serif', 'serif'],
+        'museo-sans': ['museo-sans', 'sans-serif'],
+        display: ['input-serif', 'serif'],
       },
       borderRadius: {
         DEFAULT: '0',
