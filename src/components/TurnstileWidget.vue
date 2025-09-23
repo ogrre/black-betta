@@ -51,14 +51,36 @@ const onError = (error) => {
 
 const reset = () => {
   if (window.turnstile && widgetId.value !== null) {
-    window.turnstile.reset(widgetId.value)
-    emit('reset')
+    try {
+      window.turnstile.reset(widgetId.value)
+      errorMessage.value = ''
+      emit('reset')
+    } catch (error) {
+      console.warn('Error resetting Turnstile widget:', error)
+      // Si le reset échoue, on peut essayer de re-render
+      if (turnstileContainer.value) {
+        try {
+          window.turnstile.remove(widgetId.value)
+          widgetId.value = window.turnstile.render(turnstileContainer.value, {
+            sitekey: props.sitekey,
+            callback: onSuccess,
+            'error-callback': onError,
+            theme: props.theme,
+            size: props.size
+          })
+        } catch (renderError) {
+          console.error('Error re-rendering Turnstile widget:', renderError)
+        }
+      }
+    }
   }
 }
 
 const loadTurnstileScript = () => {
   return new Promise((resolve, reject) => {
-    if (window.turnstile) {
+    // Vérifier si le script existe déjà dans le DOM
+    const existingScript = document.querySelector('script[src*="turnstile"]')
+    if (window.turnstile || existingScript) {
       resolve()
       return
     }
@@ -77,18 +99,32 @@ onMounted(async () => {
   try {
     await loadTurnstileScript()
 
-    // Wait a bit for the script to initialize
-    setTimeout(() => {
-      if (window.turnstile && turnstileContainer.value) {
-        widgetId.value = window.turnstile.render(turnstileContainer.value, {
-          sitekey: props.sitekey,
-          callback: onSuccess,
-          'error-callback': onError,
-          theme: props.theme,
-          size: props.size
-        })
-      }
-    }, 100)
+    // Attendre que le script soit complètement initialisé
+    const waitForTurnstile = () => {
+      return new Promise((resolve) => {
+        const checkTurnstile = () => {
+          if (window.turnstile && window.turnstile.render) {
+            resolve()
+          } else {
+            setTimeout(checkTurnstile, 50)
+          }
+        }
+        checkTurnstile()
+      })
+    }
+
+    await waitForTurnstile()
+
+    if (turnstileContainer.value && !widgetId.value) {
+      // S'assurer qu'on ne rend qu'un seul widget
+      widgetId.value = window.turnstile.render(turnstileContainer.value, {
+        sitekey: props.sitekey,
+        callback: onSuccess,
+        'error-callback': onError,
+        theme: props.theme,
+        size: props.size
+      })
+    }
   } catch (error) {
     console.error('Failed to load Turnstile:', error)
     errorMessage.value = 'Failed to load verification widget.'
@@ -97,7 +133,12 @@ onMounted(async () => {
 
 onUnmounted(() => {
   if (window.turnstile && widgetId.value !== null) {
-    window.turnstile.remove(widgetId.value)
+    try {
+      window.turnstile.remove(widgetId.value)
+      widgetId.value = null
+    } catch (error) {
+      console.warn('Error removing Turnstile widget:', error)
+    }
   }
 })
 
