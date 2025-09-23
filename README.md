@@ -30,26 +30,47 @@ npm run dev
 
 ## 🔧 Configuration
 
-### EmailJS
-1. Créez un compte sur [EmailJS.com](https://emailjs.com)
-2. Configurez un service email
-3. Créez un template
-4. Ajoutez vos clés dans `.env`:
+### Services Email
+
+#### Production (Resend)
+1. Créez un compte sur [Resend.com](https://resend.com)
+2. Générez une clé API
+3. Configurez votre domaine (optionnel)
+
+#### Développement (Mailtrap)
+1. Créez un compte sur [Mailtrap.io](https://mailtrap.io)
+2. Créez une boîte email de test
+3. Récupérez les credentials SMTP
+
+#### Variables d'environnement
+Ajoutez ces variables dans votre `.env`:
 
 ```env
-VITE_EMAILJS_PUBLIC_KEY=your_public_key
-VITE_EMAILJS_SERVICE_ID=your_service_id
-VITE_EMAILJS_TEMPLATE_ID=your_template_id
+# Resend (Production/Preview)
+RESEND_API_KEY=re_xxxxxxxxx
+
+# Mailtrap (Développement)
+MAILTRAP_HOST=smtp.mailtrap.io
+MAILTRAP_PORT=2525
+MAILTRAP_USER=your_mailtrap_user
+MAILTRAP_PASSWORD=your_mailtrap_password
+
+# Configuration email
+FROM_EMAIL=noreply@betta.black
+TO_EMAIL=contact@betta.black
 ```
 
 ### Cloudflare Turnstile
 1. Allez sur [Cloudflare Dashboard](https://dash.cloudflare.com)
 2. Créez un site Turnstile
-3. Ajoutez votre clé dans `.env`:
+3. Ajoutez vos clés dans `.env`:
 
 ```env
-VITE_TURNSTILE_SITE_KEY=your_turnstile_site_key
+TURNSTILE_SITE_KEY=your_turnstile_site_key
+TURNSTILE_SECRET_KEY=your_turnstile_secret_key
 ```
+
+**Note**: Turnstile est automatiquement désactivé en développement.
 
 ## 🚀 Déploiement
 
