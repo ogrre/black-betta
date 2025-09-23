@@ -43,8 +43,9 @@
       "message": "Message",
       "send": "Envoyer le message",
       "sending": "Envoi en cours...",
-      "success": "Message envoyé avec succès !",
+      "success": "Message envoyé avec succès ! Vous recevrez un email de confirmation sous peu.",
       "error": "Tous les champs sont requis",
+      "captchaRequired": "Veuillez compléter la vérification",
       "serverError": "Erreur lors de l'envoi du message. Veuillez réessayer."
     }
   },

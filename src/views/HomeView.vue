@@ -116,6 +116,18 @@
               required
             ></textarea>
           </div>
+
+          <!-- Captcha -->
+          <div class="mb-6 flex justify-center">
+            <TurnstileWidget
+              ref="turnstileRef"
+              :sitekey="import.meta.env.VITE_TURNSTILE_SITE_KEY"
+              theme="dark"
+              @success="onTurnstileSuccess"
+              @error="onTurnstileError"
+            />
+          </div>
+
           <div class="text-center mt-6">
             <button
               :disabled="isLoading"
@@ -134,8 +146,9 @@
 <script setup>
 import { reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import emailService from '../services/emailService.js'
+import emailjsService from '../services/emailjsService.js'
 import contentData from '../data/content.json'
+import TurnstileWidget from '../components/TurnstileWidget.vue'
 
 const { t } = useI18n()
 
@@ -152,6 +165,8 @@ const form = reactive({
 const isLoading = ref(false)
 const successMessage = ref('')
 const errorMessage = ref('')
+const turnstileToken = ref('')
+const turnstileRef = ref(null)
 
 const clearMessages = () => {
   successMessage.value = ''
@@ -162,6 +177,18 @@ const resetForm = () => {
   form.name = ''
   form.email = ''
   form.message = ''
+  turnstileToken.value = ''
+  if (turnstileRef.value) {
+    turnstileRef.value.reset()
+  }
+}
+
+const onTurnstileSuccess = (token) => {
+  turnstileToken.value = token
+}
+
+const onTurnstileError = () => {
+  turnstileToken.value = ''
 }
 
 const submitForm = async () => {
@@ -172,13 +199,19 @@ const submitForm = async () => {
     return
   }
 
+  if (!turnstileToken.value) {
+    errorMessage.value = t('contact.form.captchaRequired')
+    return
+  }
+
   isLoading.value = true
 
   try {
-    const response = await emailService.sendContactMessage({
+    const response = await emailjsService.sendContactMessage({
       name: form.name,
       email: form.email,
-      message: form.message
+      message: form.message,
+      turnstileToken: turnstileToken.value
     })
 
     if (response.success) {

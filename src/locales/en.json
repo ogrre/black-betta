@@ -43,8 +43,9 @@
       "message": "Message",
       "send": "Send Message",
       "sending": "Sending...",
-      "success": "Message sent successfully!",
+      "success": "Message sent successfully! You will receive a confirmation email shortly.",
       "error": "All fields are required",
+      "captchaRequired": "Please complete the verification",
       "serverError": "Error sending message. Please try again."
     }
   },
