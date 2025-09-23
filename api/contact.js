@@ -1,5 +1,5 @@
-import { Resend } from 'resend'
-import nodemailer from 'nodemailer'
+const { Resend } = require('resend')
+const nodemailer = require('nodemailer')
 
 const isDevelopment = process.env.NODE_ENV === 'development'
 const isPreview = process.env.VERCEL_ENV === 'preview'
@@ -94,7 +94,7 @@ Message envoyé le ${new Date().toLocaleString('fr-FR')}
   }
 }
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   // CORS headers
   res.setHeader('Access-Control-Allow-Credentials', true)
   res.setHeader('Access-Control-Allow-Origin', '*')
@@ -162,7 +162,8 @@ export default async function handler(req, res) {
     console.error('Erreur lors de l\'envoi de l\'email:', error)
     return res.status(500).json({
       error: 'Erreur interne du serveur',
-      success: false
+      success: false,
+      details: process.env.NODE_ENV === 'development' ? error.message : undefined
     })
   }
 }
