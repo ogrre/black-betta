@@ -1,4 +1,5 @@
 <script setup>
+import { Analytics } from '@vercel/analytics/vue'
 import AppHeader from './components/AppHeader.vue'
 import AppFooter from './components/AppFooter.vue'
 import CookieConsent from './components/CookieConsent.vue'
@@ -12,6 +13,7 @@ import CookieConsent from './components/CookieConsent.vue'
     </div>
     <AppFooter />
     <CookieConsent />
+    <Analytics />
   </div>
 </template>
 
