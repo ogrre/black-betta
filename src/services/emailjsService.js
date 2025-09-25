@@ -1,16 +1,28 @@
-// Email service using Resend API (production) or Mailtrap (development)
+import emailjs from '@emailjs/browser'
 
-const isDevelopment = import.meta.env.DEV
-
-class EmailService {
+class EmailJSService {
   constructor() {
-    this.apiUrl = isDevelopment
-      ? 'http://localhost:5173/api/contact'
-      : '/api/contact'
+    this.publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+    this.serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID
+    this.templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
+    this.initialized = false
+  }
+
+  init() {
+    if (this.publicKey && !this.initialized) {
+      emailjs.init(this.publicKey)
+      this.initialized = true
+    }
   }
 
   async sendContactMessage(formData) {
     try {
+      this.init()
+
+      if (!this.publicKey || !this.serviceId || !this.templateId) {
+        throw new Error('Configuration EmailJS manquante')
+      }
+
       // Basic validation
       if (!formData.name || !formData.email || !formData.message) {
         throw new Error('Tous les champs sont requis')
@@ -18,50 +30,42 @@ class EmailService {
 
       // Email validation
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-      if (!emailRegex.test(formData.email)) {
+      if (!formData.email || !emailRegex.test(formData.email)) {
         throw new Error('Adresse email invalide')
       }
 
       // Verify Turnstile token (skip in development)
+      const isDevelopment = import.meta.env.DEV
       if (!isDevelopment && !formData.turnstileToken) {
         throw new Error('Vérification CAPTCHA requise')
       }
 
-      // Prepare request data
-      const requestData = {
-        name: formData.name,
-        email: formData.email,
+      const templateParams = {
+        from_name: formData.name,
+        from_email: formData.email,
         message: formData.message,
+        to_email: 'contact@betta.black',
+        reply_to: formData.email,
+        sent_at: new Date().toLocaleString('fr-FR')
       }
 
-      // Add turnstile token only if not in development
-      if (!isDevelopment && formData.turnstileToken) {
-        requestData.turnstileToken = formData.turnstileToken
-      }
+      const response = await emailjs.send(
+        this.serviceId,
+        this.templateId,
+        templateParams
+      )
 
-      // Send email via our API
-      const response = await fetch(this.apiUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(requestData)
-      })
-
-      const data = await response.json()
-
-      if (response.ok && data.success) {
+      if (response.status === 200) {
         return {
           success: true,
-          message: data.message || 'Message envoyé avec succès',
-          provider: data.provider,
-          environment: data.environment
+          message: 'Message envoyé avec succès !'
         }
       } else {
-        throw new Error(data.error || 'Échec de l\'envoi du message')
+        throw new Error('Échec de l\'envoi du message')
       }
+
     } catch (error) {
-      console.error('Erreur Email Service:', error)
+      console.error('Erreur EmailJS:', error)
       return {
         success: false,
         message: error.message || 'Erreur lors de l\'envoi du message'
@@ -70,4 +74,4 @@ class EmailService {
   }
 }
 
-export default new EmailService()
+export default new EmailJSService()

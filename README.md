@@ -30,35 +30,28 @@ npm run dev
 
 ## 🔧 Configuration
 
-### Services Email
+### EmailJS (Frontend Email Service)
 
-#### Production (Resend)
-1. Créez un compte sur [Resend.com](https://resend.com)
-2. Générez une clé API
-3. Configurez votre domaine (optionnel)
-
-#### Développement (Mailtrap)
-1. Créez un compte sur [Mailtrap.io](https://mailtrap.io)
-2. Créez une boîte email de test
-3. Récupérez les credentials SMTP
+1. Créez un compte sur [EmailJS.com](https://emailjs.com)
+2. Configurez un service email (Gmail, Outlook, etc.)
+3. Créez un template email
+4. Récupérez vos clés d'API
 
 #### Variables d'environnement
 Ajoutez ces variables dans votre `.env`:
 
 ```env
-# Resend (Production/Preview)
-RESEND_API_KEY=re_xxxxxxxxx
-
-# Mailtrap (Développement)
-MAILTRAP_HOST=smtp.mailtrap.io
-MAILTRAP_PORT=2525
-MAILTRAP_USER=your_mailtrap_user
-MAILTRAP_PASSWORD=your_mailtrap_password
-
-# Configuration email
-FROM_EMAIL=noreply@betta.black
-TO_EMAIL=contact@betta.black
+# EmailJS Configuration
+VITE_EMAILJS_PUBLIC_KEY=your_emailjs_public_key
+VITE_EMAILJS_SERVICE_ID=your_emailjs_service_id
+VITE_EMAILJS_TEMPLATE_ID=your_emailjs_template_id
 ```
+
+**Avantages EmailJS :**
+- ✅ **Pas d'API publique** - Tout se passe côté frontend
+- ✅ **Sécurisé** - Clé publique seulement, pas de secrets exposés
+- ✅ **Simple** - Pas besoin de serveur backend
+- ✅ **Gratuit** - 200 emails/mois inclus
 
 ### Cloudflare Turnstile
 1. Allez sur [Cloudflare Dashboard](https://dash.cloudflare.com)
